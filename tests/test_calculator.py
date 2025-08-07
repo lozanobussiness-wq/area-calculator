@@ -1,9 +1,10 @@
 # tests/test_calculator.py
-
+import pytest
 from src.calculator import (
     area_square,
     area_rectangle,
-    area_triangle
+    area_triangle,
+    area_circle
 )
 
 def test_area_square():
@@ -17,3 +18,7 @@ def test_area_rectangle():
 def test_area_triangle():
     # height = 10, base = 2 → (10 * 2) / 2 = 10
     assert area_triangle(10, 2) == 10
+
+def test_area_circle():
+    # radio = 2 → pi * 2^2 aprox 12.566…
+    assert area_circle(2) == pytest.approx(12.56637, rel=1e-3)
